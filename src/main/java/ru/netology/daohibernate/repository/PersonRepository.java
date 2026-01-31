@@ -1,23 +1,18 @@
 package ru.netology.daohibernate.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import ru.netology.daohibernate.entity.Person;
+import ru.netology.daohibernate.entity.PersonId;
 
 import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class PersonRepository {
+public interface PersonRepository
+        extends JpaRepository<Person, PersonId> {
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    List<Person> findByCityOfLiving(String city);
 
-    public List<Person> getPersonsByCity(String city) {
-        return entityManager.createQuery(
-                        "select p from Person p where p.cityOfLiving = :city",
-                        Person.class
-                ).setParameter("city", city)
-                .getResultList();
-    }
+    List<Person> findByIdAgeLessThanOrderByIdAgeAsc(int age);
+
+    Optional<Person> findByIdNameAndIdSurname(String name, String surname);
 }
